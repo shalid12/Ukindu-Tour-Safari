@@ -2,6 +2,11 @@
 (function () {
   "use strict";
 
+  var pageLoaderScript = document.createElement("script");
+  pageLoaderScript.src = "assets/js/page-loader.js";
+  pageLoaderScript.async = true;
+  document.head.appendChild(pageLoaderScript);
+
   var header = document.querySelector(".site-header");
   var body = document.body;
   var drawer = document.getElementById("drawer");

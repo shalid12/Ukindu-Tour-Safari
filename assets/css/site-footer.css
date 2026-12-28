@@ -128,6 +128,17 @@ html:has(.site-footer) {
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
+.site-footer .footer-col:not(.footer-contact) li a::before {
+  content: "→";
+  display: inline-block;
+  margin-right: 7px;
+  color: #00B4D8;
+  transition: transform 0.2s ease;
+}
+.site-footer .footer-col:not(.footer-contact) li a:hover::before {
+  transform: translateX(3px);
+}
+
 .site-footer .footer-col a:hover,
 .site-footer .footer-brand a:hover,
 .site-footer .footer-bottom a:hover {

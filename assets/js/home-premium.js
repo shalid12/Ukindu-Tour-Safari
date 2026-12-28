@@ -6,6 +6,11 @@
 (function () {
   "use strict";
 
+  var pageLoaderScript = document.createElement("script");
+  pageLoaderScript.src = "assets/js/page-loader.js";
+  pageLoaderScript.async = true;
+  document.head.appendChild(pageLoaderScript);
+
   document.documentElement.classList.remove("no-js");
 
   var WA_NUMBER = "255712868079";

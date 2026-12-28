@@ -2375,6 +2375,13 @@ body.modal-scroll-lock {
 }
 
 @media (max-width: 767px) {
+  .lux-hero__media { inset: 0; }
+  .lux-hero__media img,
+  .lux-hero__media img.is-active {
+    object-position: center 42%;
+    transform: none;
+    animation: none;
+  }
   .container { width: min(100% - 32px, 1240px); }
   .lux-hero {
     min-height: max(580px, 76svh);
