@@ -38,7 +38,7 @@
     />
     <meta
       property="og:image"
-      content="https://www.ukindutour.co.tz/assets/images/banner/zanzibar_bg.jpg"
+      content="https://www.ukindutour.co.tz/assets/images/banner/zanzibar_bg.webp"
     />
     <meta property="og:url" content="https://www.ukindutour.co.tz/" />
     <meta property="og:type" content="website" />
@@ -55,7 +55,7 @@
     />
     <meta
       name="twitter:image"
-      content="https://www.ukindutour.co.tz/assets/images/banner/zanzibar_bg.jpg"
+      content="https://www.ukindutour.co.tz/assets/images/banner/zanzibar_bg.webp"
     />
 
     <!-- JSON-LD Structured Data -->
@@ -67,7 +67,7 @@
         "name": "Ukindu Tour & Safari",
         "url": "https://www.ukindutour.co.tz",
         "logo": "https://www.ukindutour.co.tz/assets/images/logo/ukindu_tour_round_logo.png",
-        "image": "https://www.ukindutour.co.tz/assets/images/banner/zanzibar_bg.jpg",
+        "image": "https://www.ukindutour.co.tz/assets/images/banner/zanzibar_bg.webp",
         "description": "Private Zanzibar tours, snorkeling adventures, airport transfers, and Tanzania safari packages planned by local experts in Marumbi. 450+ happy travelers, 190+ successful tours, 5+ years experience.",
         "address": {
           "@type": "PostalAddress",
@@ -93,14 +93,15 @@
       }
     </script>
 
-    <!-- Performance: Preconnect & Preload Hero -->
+    <!-- Performance: Preconnect & Preload the LCP image -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
     <link
       rel="preload"
       as="image"
-      href="assets/images/banner/zanzibar_bg.jpg"
+      href="assets/images/banner/zanzibar_red_monkey.webp"
+      type="image/webp"
       fetchpriority="high"
     />
 
@@ -154,9 +155,8 @@
       gtag("js", new Date());
       gtag("config", "AW-18415240195");
     </script>
-      <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
-    <link rel="dns-prefetch" href="https://cdn.gtranslate.net">
-    <link rel="preload" as="image" href="assets/images/banner/zanzibar_red_monkey.jpg" fetchpriority="high">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+    <link rel="dns-prefetch" href="https://cdn.gtranslate.net" />
 </head>
 
   <body class="uk-home">
@@ -186,7 +186,7 @@
             width="56"
             height="57"
             alt="Ukindu Tour &amp; Safari logo"
-          / decoding="async">
+          decoding="async">
           <span class="brand-name"
             ><b>Ukindu</b><small>Tour &amp; Safari</small></span
           >
@@ -267,7 +267,7 @@
             width="44"
             height="45"
             alt="Ukindu Tour mobile logo"
-          / decoding="async">
+          decoding="async">
         </a>
         <button
           class="icon-btn"
@@ -355,12 +355,15 @@
         <div class="lux-hero__media" data-parallax="0.2">
           <img
             class="lux-hero-slide is-active"
-            src="assets/images/banner/zanzibar_red_monkey.jpg"
+            src="assets/images/banner/zanzibar_red_monkey.webp"
+            width="1920"
+            height="1080"
             alt=""
             aria-hidden="true"
             fetchpriority="high"
+            decoding="async"
           />
-          <img class="lux-hero-slide" alt="" aria-hidden="true" />
+          <img class="lux-hero-slide" alt="" aria-hidden="true" decoding="async" />
         </div>
         <div class="lux-hero__overlay" aria-hidden="true"></div>
 
@@ -498,9 +501,9 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/mnemba_island_02.jpg"
+                          src="assets/images/package/mnemba_island_02.webp"
                           alt="Mnemba Atoll Snorkeling and Dolphins"
-                        / decoding="async" loading="lazy">
+                        decoding="async" loading="lazy">
                         <span class="spotlight-tag"
                           >Half Day &middot; Top Rated</span
                         >
@@ -526,10 +529,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/stone_town_06.jpg"
+                          src="assets/images/package/stone_town_06.webp"
                           loading="lazy"
                           alt="Stone Town Heritage Walk"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Half Day &middot; UNESCO</span
                         >
@@ -555,10 +558,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/zanzibar_sunset_dhow_02.jpg"
+                          src="assets/images/package/zanzibar_sunset_dhow_02.webp"
                           loading="lazy"
                           alt="Traditional Sunset Dhow Cruise"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Half Day &middot; Romantic</span
                         >
@@ -585,10 +588,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/safari_blue_trip_02.jpg"
+                          src="assets/images/package/safari_blue_trip_02.webp"
                           loading="lazy"
                           alt="Safari Blue Ocean Adventure"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Full Day &middot; Most Booked</span
                         >
@@ -614,10 +617,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/nakupenda_sandbank_04.jpg"
+                          src="assets/images/package/nakupenda_sandbank_04.webp"
                           loading="lazy"
                           alt="Prison Island and Nakupenda Sandbank"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Full Day &middot; Beach BBQ</span
                         >
@@ -643,10 +646,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/the_rock_restaurant_01.jpg"
+                          src="assets/images/package/the_rock_restaurant_01.webp"
                           loading="lazy"
                           alt="Jozani Forest, Kuza Cave and The Rock"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Full Day &middot; Iconic Combo</span
                         >
@@ -673,10 +676,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/2_days_serengeti_safari_02.jpg"
+                          src="assets/images/package/2_days_serengeti_safari_02.webp"
                           loading="lazy"
                           alt="Serengeti Fly-In Safari from Zanzibar"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Safari &middot; Fly-In</span
                         >
@@ -702,10 +705,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/2_days_ngorongoro_safari_01.jpg"
+                          src="assets/images/package/2_days_ngorongoro_safari_01.webp"
                           loading="lazy"
                           alt="Ngorongoro Crater Safari from Zanzibar"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Safari &middot; Big Five</span
                         >
@@ -731,10 +734,10 @@
                     >
                       <div class="hero-spotlight__img">
                         <img
-                          src="assets/images/package/mikumi_safari_day_trip_01.jpg"
+                          src="assets/images/package/mikumi_safari_day_trip_01.webp"
                           loading="lazy"
                           alt="Mikumi Day Trip Safari from Zanzibar"
-                        / decoding="async">
+                        decoding="async">
                         <span class="spotlight-tag"
                           >Safari &middot; Day Trip</span
                         >
@@ -805,7 +808,7 @@
             >
               <div class="welcome-photo welcome-photo--main">
                 <img
-                  src="assets/images/about/about_02.jpg"
+                  src="assets/images/about/about_02.webp"
                   loading="lazy"
                   decoding="async"
                   alt="Aerial view of Zanzibar turquoise waters and sandbank"
@@ -813,7 +816,7 @@
               </div>
               <div class="welcome-photo welcome-photo--inset">
                 <img
-                  src="assets/images/about/about_01.jpg"
+                  src="assets/images/about/about_01.webp"
                   loading="lazy"
                   decoding="async"
                   alt="Ukindu local guide welcoming travelers in Zanzibar"
@@ -943,7 +946,7 @@
               data-aos-delay="50"
             >
               <img
-                src="assets/images/banner/zanzibar_halfday.jpg"
+                src="assets/images/banner/zanzibar_halfday.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Zanzibar half day snorkeling and island tours"
@@ -971,7 +974,7 @@
               data-aos-delay="120"
             >
               <img
-                src="assets/images/banner/zanzibar_fullday.jpg"
+                src="assets/images/banner/zanzibar_fullday.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Zanzibar full day ocean and sandbank tours"
@@ -999,7 +1002,7 @@
               data-aos-delay="190"
             >
               <img
-                src="assets/images/banner/tanzania_safari_from_zanzibar.jpg"
+                src="assets/images/banner/tanzania_safari_from_zanzibar.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Tanzania wildlife safari from Zanzibar"
@@ -1027,7 +1030,7 @@
               data-aos-delay="260"
             >
               <img
-                src="assets/images/banner/zanzibar_transfers.jpg"
+                src="assets/images/banner/zanzibar_transfers.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Private Zanzibar airport and hotel transfers"
@@ -1112,7 +1115,7 @@
               <div class="lux-tour-card__media">
                 <a href="/safari-blue-trip">
                   <img
-                    src="assets/images/package/safari_blue_trip_02.jpg"
+                    src="assets/images/package/safari_blue_trip_02.webp"
                     loading="lazy"
                     decoding="async"
                     alt="Safari Blue traditional dhow sailing in Menai Bay Zanzibar"
@@ -1165,7 +1168,7 @@
               <div class="lux-tour-card__media">
                 <a href="/mnemba-island-snorkeling-tour">
                   <img
-                    src="assets/images/package/mnemba_island_02.jpg"
+                    src="assets/images/package/mnemba_island_02.webp"
                     loading="lazy"
                     decoding="async"
                     alt="Crystal clear snorkeling waters at Mnemba Atoll Zanzibar"
@@ -1217,7 +1220,7 @@
               <div class="lux-tour-card__media">
                 <a href="/prison-island-nakupenda-sandbank-tour">
                   <img
-                    src="assets/images/package/nakupenda_sandbank_04.jpg"
+                    src="assets/images/package/nakupenda_sandbank_04.webp"
                     loading="lazy"
                     decoding="async"
                     alt="Nakupenda Sandbank surrounded by turquoise ocean in Zanzibar"
@@ -1272,7 +1275,7 @@
               <div class="lux-tour-card__media">
                 <a href="/stone-town-tour">
                   <img
-                    src="assets/images/package/stone_town_06.jpg"
+                    src="assets/images/package/stone_town_06.webp"
                     loading="lazy"
                     decoding="async"
                     alt="Historic carved wooden doors and alleys of Stone Town Zanzibar"
@@ -1324,7 +1327,7 @@
               <div class="lux-tour-card__media">
                 <a href="/jozani-kuza-blue-lagoon-the-rock-restaurant">
                   <img
-                    src="assets/images/package/the_rock_restaurant_01.jpg"
+                    src="assets/images/package/the_rock_restaurant_01.webp"
                     loading="lazy"
                     decoding="async"
                     alt="The Rock Restaurant on a coral rock in Zanzibar ocean"
@@ -1377,7 +1380,7 @@
               <div class="lux-tour-card__media">
                 <a href="/traditional-sunset-dhow-cruise">
                   <img
-                    src="assets/images/package/zanzibar_sunset_dhow_02.jpg"
+                    src="assets/images/package/zanzibar_sunset_dhow_02.webp"
                     loading="lazy"
                     decoding="async"
                     alt="Traditional wooden dhow sailing into a golden Zanzibar sunset"
@@ -1430,7 +1433,7 @@
               <div class="lux-tour-card__media">
                 <a href="/serengeti-safari-from-zanzibar">
                   <img
-                    src="assets/images/package/2_days_serengeti_safari_02.jpg"
+                    src="assets/images/package/2_days_serengeti_safari_02.webp"
                     loading="lazy"
                     decoding="async"
                     alt="Lions on a luxury Serengeti safari from Zanzibar"
@@ -1483,7 +1486,7 @@
               <div class="lux-tour-card__media">
                 <a href="/spice-farm-prison-island-stone-town-tour">
                   <img
-                    src="assets/images/package/spice_farm_01.jpg"
+                    src="assets/images/package/spice_farm_01.webp"
                     loading="lazy"
                     decoding="async"
                     alt="Fresh exotic tropical spices at a Zanzibar spice farm"
@@ -1636,7 +1639,7 @@
               data-aos-delay="50"
             >
               <img
-                src="assets/images/package/stone_town_06.jpg"
+                src="assets/images/package/stone_town_06.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Stone Town historic architecture in Zanzibar"
@@ -1656,7 +1659,7 @@
               data-aos-delay="110"
             >
               <img
-                src="assets/images/package/mnemba_island_02.jpg"
+                src="assets/images/package/mnemba_island_02.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Mnemba Atoll turquoise reef in Zanzibar"
@@ -1676,7 +1679,7 @@
               data-aos-delay="170"
             >
               <img
-                src="assets/images/package/prison_island_01.jpg"
+                src="assets/images/package/prison_island_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Giant Aldabra tortoises at Prison Island Zanzibar"
@@ -1696,7 +1699,7 @@
               data-aos-delay="220"
             >
               <img
-                src="assets/images/package/nakupenda_sandbank_04.jpg"
+                src="assets/images/package/nakupenda_sandbank_04.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Nakupenda Sandbank surrounded by crystal clear water"
@@ -1719,7 +1722,7 @@
               data-aos-delay="270"
             >
               <img
-                src="assets/images/package/jozani_forest_01.jpg"
+                src="assets/images/package/jozani_forest_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Red colobus monkeys in Jozani Forest Zanzibar"
@@ -1739,7 +1742,7 @@
               data-aos-delay="320"
             >
               <img
-                src="assets/images/package/nungwi_and_kendwa_beach_01.jpg"
+                src="assets/images/package/nungwi_and_kendwa_beach_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Golden sunset at Kendwa Beach Zanzibar"
@@ -1823,7 +1826,7 @@
               aria-label="Play Zanzibar highlight film"
             >
               <img
-                src="assets/images/package/safari_blue_trip_02.jpg"
+                src="assets/images/package/safari_blue_trip_02.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Traditional wooden dhow sailing over crystal clear turquoise waters in Zanzibar"
@@ -1908,10 +1911,10 @@
                 </blockquote>
                 <div class="testimonial-author">
                   <img
-                    src="assets/images/about/about_01.jpg"
+                    src="assets/images/about/about_01.webp"
                     loading="lazy"
                     alt="Ofovwe E. traveler photo"
-                  / decoding="async">
+                  decoding="async">
                   <div>
                     <h4>Ofovwe E.</h4>
                     <span>TripAdvisor Verified &middot; Couples Trip</span>
@@ -1934,10 +1937,10 @@
                 </blockquote>
                 <div class="testimonial-author">
                   <img
-                    src="assets/images/about/about_02.jpg"
+                    src="assets/images/about/about_02.webp"
                     loading="lazy"
                     alt="Elena &amp; Marco traveler photo"
-                  / decoding="async">
+                  decoding="async">
                   <div>
                     <h4>Elena &amp; Marco R.</h4>
                     <span>Italy &middot; Safari Blue &amp; Mnemba</span>
@@ -1960,10 +1963,10 @@
                 </blockquote>
                 <div class="testimonial-author">
                   <img
-                    src="assets/images/about/about_03.jpg"
+                    src="assets/images/about/about_03.webp"
                     loading="lazy"
                     alt="Claire &amp; James traveler photo"
-                  / decoding="async">
+                  decoding="async">
                   <div>
                     <h4>Claire &amp; James T.</h4>
                     <span>United Kingdom &middot; Safari + Zanzibar</span>
@@ -1987,10 +1990,10 @@
                 </blockquote>
                 <div class="testimonial-author">
                   <img
-                    src="assets/images/package/zanzibar_sunset_dhow_01.jpg"
+                    src="assets/images/package/zanzibar_sunset_dhow_01.webp"
                     loading="lazy"
                     alt="Lukas M. traveler photo"
-                  / decoding="async">
+                  decoding="async">
                   <div>
                     <h4>Lukas M.</h4>
                     <span>Germany &middot; Transfers &amp; Dhow Cruise</span>
@@ -2017,7 +2020,7 @@
                 src="assets/images/footer/Google_Business_app.png"
                 loading="lazy"
                 alt="Google Reviews"
-              / decoding="async">
+              decoding="async">
               <span>4.5+ Verified Google Rating</span>
             </a>
             <a
@@ -2030,7 +2033,7 @@
                 src="assets/images/footer/TripAdvisor_app.png"
                 loading="lazy"
                 alt="TripAdvisor Reviews"
-              / decoding="async">
+              decoding="async">
               <span>Read TripAdvisor Reviews</span>
             </a>
           </div>
@@ -2070,11 +2073,11 @@
             <button
               class="gallery-item gallery-item--tall"
               type="button"
-              data-lightbox-src="assets/images/package/safari_blue_trip_01.jpg"
+              data-lightbox-src="assets/images/package/safari_blue_trip_01.webp"
               data-lightbox-caption="Safari Blue — Sailing across turquoise Menai Bay"
             >
               <img
-                src="assets/images/package/safari_blue_trip_01.jpg"
+                src="assets/images/package/safari_blue_trip_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Safari Blue dhow sailing in Zanzibar"
@@ -2088,11 +2091,11 @@
             <button
               class="gallery-item"
               type="button"
-              data-lightbox-src="assets/images/package/mnemba_island_03.jpg"
+              data-lightbox-src="assets/images/package/mnemba_island_03.webp"
               data-lightbox-caption="Mnemba Atoll — Crystal-clear coral reef snorkeling"
             >
               <img
-                src="assets/images/package/mnemba_island_03.jpg"
+                src="assets/images/package/mnemba_island_03.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Mnemba Atoll clear ocean waters"
@@ -2106,11 +2109,11 @@
             <button
               class="gallery-item"
               type="button"
-              data-lightbox-src="assets/images/package/zanzibar_sunset_dhow_01.jpg"
+              data-lightbox-src="assets/images/package/zanzibar_sunset_dhow_01.webp"
               data-lightbox-caption="Nungwi Sunset — Traditional wooden dhow cruise"
             >
               <img
-                src="assets/images/package/zanzibar_sunset_dhow_01.jpg"
+                src="assets/images/package/zanzibar_sunset_dhow_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Zanzibar sunset dhow cruise"
@@ -2124,11 +2127,11 @@
             <button
               class="gallery-item gallery-item--tall"
               type="button"
-              data-lightbox-src="assets/images/package/kuza_cave_01.jpg"
+              data-lightbox-src="assets/images/package/kuza_cave_01.webp"
               data-lightbox-caption="Kuza Cave — Swimming in emerald natural spring water"
             >
               <img
-                src="assets/images/package/kuza_cave_01.jpg"
+                src="assets/images/package/kuza_cave_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Kuza Cave natural swimming pool in Zanzibar"
@@ -2141,11 +2144,11 @@
             <button
               class="gallery-item"
               type="button"
-              data-lightbox-src="assets/images/package/nakupenda_sandbank_01.jpg"
+              data-lightbox-src="assets/images/package/nakupenda_sandbank_01.webp"
               data-lightbox-caption="Nakupenda Sandbank — Pure white sand surrounded by ocean"
             >
               <img
-                src="assets/images/package/nakupenda_sandbank_01.jpg"
+                src="assets/images/package/nakupenda_sandbank_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Nakupenda Sandbank Zanzibar"
@@ -2158,11 +2161,11 @@
             <button
               class="gallery-item"
               type="button"
-              data-lightbox-src="assets/images/package/4_days_tanzania_safari_package_01.jpg"
+              data-lightbox-src="assets/images/package/4_days_tanzania_safari_package_01.webp"
               data-lightbox-caption="Tanzania Safari — Wildlife encounters in the Serengeti"
             >
               <img
-                src="assets/images/package/4_days_tanzania_safari_package_01.jpg"
+                src="assets/images/package/4_days_tanzania_safari_package_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Tanzania wildlife safari"
@@ -2176,11 +2179,11 @@
             <button
               class="gallery-item"
               type="button"
-              data-lightbox-src="assets/images/package/the_rock_restaurant_02.jpg"
+              data-lightbox-src="assets/images/package/the_rock_restaurant_02.webp"
               data-lightbox-caption="The Rock Restaurant — Iconic ocean dining in Michamvi"
             >
               <img
-                src="assets/images/package/the_rock_restaurant_02.jpg"
+                src="assets/images/package/the_rock_restaurant_02.webp"
                 loading="lazy"
                 decoding="async"
                 alt="The Rock Restaurant Zanzibar"
@@ -2193,11 +2196,11 @@
             <button
               class="gallery-item"
               type="button"
-              data-lightbox-src="assets/images/package/horse_riding_01.jpg"
+              data-lightbox-src="assets/images/package/horse_riding_01.webp"
               data-lightbox-caption="Beach Horse Riding — Sunset rides along Zanzibar's shore"
             >
               <img
-                src="assets/images/package/horse_riding_01.jpg"
+                src="assets/images/package/horse_riding_01.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Horse riding on Zanzibar beach"
@@ -2271,7 +2274,7 @@
 
             <div class="lux-cta__visual">
               <img
-                src="assets/images/package/zanzibar_sunset_dhow_02.jpg"
+                src="assets/images/package/zanzibar_sunset_dhow_02.webp"
                 loading="lazy"
                 decoding="async"
                 alt="Traditional wooden dhow sailing along Zanzibar coast at sunset"
@@ -2283,7 +2286,7 @@
                     src="assets/images/logo/ukindu_tour_round_logo.png"
                     loading="lazy"
                     alt="Ukindu Concierge"
-                  / decoding="async">
+                  decoding="async">
                   <span class="cta-online-dot" aria-hidden="true"></span>
                 </div>
                 <div class="cta-card-info">
@@ -2312,7 +2315,7 @@
                 height="66"
                 loading="lazy"
                 alt="Ukindu Tour and Safari logo"
-              / decoding="async"><span class="footer-brand-title"
+              decoding="async"><span class="footer-brand-title"
                 >Ukindu Tour and Safari</span
               ></a
             >
@@ -2489,7 +2492,7 @@
           <i class="fa-solid fa-chevron-left"></i>
         </button>
         <figure class="lightbox-figure">
-          <img id="lbImage" src="" alt="" / decoding="async" loading="lazy">
+          <img id="lbImage" src="" alt="" decoding="async" loading="lazy">
           <figcaption id="lbCaption"></figcaption>
         </figure>
         <button
@@ -2689,9 +2692,5 @@
         wrapper_selector: ".gtranslate_wrapper",
       };
     </script>
-    <script
-      src="https://cdn.gtranslate.net/widgets/latest/float.js"
-      defer
-    ></script>
   </body>
 </html>

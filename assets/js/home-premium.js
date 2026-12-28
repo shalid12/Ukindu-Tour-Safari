@@ -6,6 +6,18 @@
 (function () {
   "use strict";
 
+  function loadGTranslate() {
+    if (document.querySelector('script[src*="cdn.gtranslate.net/widgets/latest/float.js"]')) return;
+    var script = document.createElement("script");
+    script.src = "https://cdn.gtranslate.net/widgets/latest/float.js";
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+
+  window.addEventListener("load", function () {
+    window.setTimeout(loadGTranslate, 5000);
+  }, { once: true });
+
   var pageLoaderScript = document.createElement("script");
   pageLoaderScript.src = "assets/js/page-loader.js";
   pageLoaderScript.async = true;
@@ -36,12 +48,12 @@
   var heroImageLayers = document.querySelectorAll(".lux-hero__media .lux-hero-slide");
   if (heroImageLayers.length > 1) {
     var heroImageSources = [
-      "assets/images/banner/zanzibar_red_monkey.jpg",
-      "assets/images/banner/tanzania_safari_from_zanzibar.jpg",
-      "assets/images/banner/zanzibar_halfday_tours.jpg",
-      "assets/images/banner/home_hero_1920.jpg",
-      "assets/images/package/zanzibar_sunset_dhow_04.jpg",
-      "assets/images/package/nakupenda_sandbank_01.jpg"
+      "assets/images/banner/zanzibar_red_monkey.webp",
+      "assets/images/banner/tanzania_safari_from_zanzibar.webp",
+      "assets/images/banner/zanzibar_halfday_tours.webp",
+      "assets/images/banner/home_hero_1920.webp",
+      "assets/images/package/zanzibar_sunset_dhow_04.webp",
+      "assets/images/package/nakupenda_sandbank_01.webp"
     ];
     var activeHeroLayer = heroImageLayers[0];
     var heroImageIndex = 0;
