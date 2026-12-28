@@ -142,12 +142,14 @@
     show(idx);
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("td-lightbox-open");
     lockPageScroll();
   }
 
   function close() {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("td-lightbox-open");
     unlockPageScroll();
   }
 

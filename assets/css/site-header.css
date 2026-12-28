@@ -515,7 +515,10 @@ body {
 body.drawer-open .drawer { transform: translateX(0); }
 body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 body.drawer-open { overflow: hidden; }
-body.drawer-open .gtranslate_wrapper { display: none !important; }
+body.drawer-open .gtranslate_wrapper,
+body.td-booking-modal-open .gtranslate_wrapper,
+body.td-lightbox-open .gtranslate_wrapper,
+body.modal-scroll-lock .gtranslate_wrapper { display: none !important; }
 
 .drawer-top {
   display: flex;
