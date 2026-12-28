@@ -2,6 +2,80 @@
 (function () {
   "use strict";
 
+  // Open the existing Formcrafts booking form in a dialog on tour detail pages.
+  var bookingDialog;
+  var bookingTrigger;
+  var bookingFormLoaded = false;
+
+  function createBookingDialog() {
+    if (bookingDialog) return bookingDialog;
+
+    bookingDialog = document.createElement("section");
+    bookingDialog.className = "td-booking-modal";
+    bookingDialog.setAttribute("aria-hidden", "true");
+    bookingDialog.setAttribute("role", "dialog");
+    bookingDialog.setAttribute("aria-modal", "true");
+    bookingDialog.setAttribute("aria-labelledby", "tdBookingTitle");
+    bookingDialog.innerHTML =
+      '<button class="td-booking-modal__backdrop" type="button" data-booking-close aria-label="Close booking form"></button>' +
+      '<div class="td-booking-modal__panel" role="document">' +
+        '<button class="td-booking-modal__close" type="button" data-booking-close aria-label="Close booking form">&times;</button>' +
+        '<div class="td-booking-modal__heading"><span>Plan your trip</span><h2 id="tdBookingTitle">Book your tour or safari</h2><p>Send us your details and our local team will confirm availability.</p></div>' +
+        '<div class="td-booking-modal__form" data-fc-key="280e7af0"></div>' +
+      '</div>';
+    document.body.appendChild(bookingDialog);
+
+    bookingDialog.querySelectorAll("[data-booking-close]").forEach(function (button) {
+      button.addEventListener("click", closeBookingDialog);
+    });
+    return bookingDialog;
+  }
+
+  function openBookingDialog(trigger) {
+    var dialog = createBookingDialog();
+    bookingTrigger = trigger;
+    dialog.classList.add("is-open");
+    dialog.setAttribute("aria-hidden", "false");
+    document.body.classList.add("td-booking-modal-open");
+    dialog.querySelector(".td-booking-modal__close").focus();
+
+    if (!bookingFormLoaded) {
+      bookingFormLoaded = true;
+      var script = document.createElement("script");
+      script.src = "https://app.formcrafts.com/embed.js";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  }
+
+  function closeBookingDialog() {
+    if (!bookingDialog) return;
+    bookingDialog.classList.remove("is-open");
+    bookingDialog.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("td-booking-modal-open");
+    if (bookingTrigger) bookingTrigger.focus();
+  }
+
+  document.addEventListener("click", function (event) {
+    var link = event.target.closest('a[href*="app.formcrafts.com/ukindutour_booking_form"]');
+    if (!link) return;
+    event.preventDefault();
+    openBookingDialog(link);
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (!bookingDialog || !bookingDialog.classList.contains("is-open")) return;
+    if (event.key === "Escape") closeBookingDialog();
+    if (event.key === "Tab") {
+      var focusables = bookingDialog.querySelectorAll('button:not([disabled]), iframe, input:not([disabled]), select:not([disabled]), textarea:not([disabled]), a[href]');
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+
   var modal = document.getElementById("tdLightbox");
   var lbImg = document.getElementById("tdLbImage");
   var lbCap = document.getElementById("tdLbCaption");
