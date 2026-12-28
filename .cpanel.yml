@@ -1,6 +1,6 @@
 ---
 deployment:
   tasks:
-    - export DEPLOYPATH=/home1/ukinduto/public_html/
+    - export DEPLOYPATH=/home/ukinduto/public_html/
     - /bin/cp -R *.html $DEPLOYPATH
     - /bin/cp -R assets $DEPLOYPATH
