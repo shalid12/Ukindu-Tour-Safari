@@ -199,6 +199,19 @@ body {
   background: rgba(0, 180, 216, 0.1);
 }
 
+.site-header:not(.is-scrolled) .main-nav a[aria-current="page"],
+.site-header:not(.is-scrolled) .main-nav button[aria-current="location"] {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.14);
+  font-weight: 700;
+}
+.site-header.is-scrolled .main-nav a[aria-current="page"],
+.site-header.is-scrolled .main-nav button[aria-current="location"] {
+  color: var(--secondary);
+  background: rgba(0, 180, 216, 0.12);
+  font-weight: 700;
+}
+
 .site-header .main-nav .caret {
   font-size: 10px;
   transition: transform 0.3s var(--ease);
@@ -383,6 +396,7 @@ body {
 body.drawer-open .drawer { transform: translateX(0); }
 body.drawer-open .drawer-backdrop { opacity: 1; visibility: visible; }
 body.drawer-open { overflow: hidden; }
+body.drawer-open .gtranslate_wrapper { display: none !important; }
 
 .drawer-top {
   display: flex;
@@ -394,9 +408,14 @@ body.drawer-open { overflow: hidden; }
 }
 .drawer-top img { display: block; width: auto; height: 54px; }
 .drawer-top .icon-btn {
-  border-color: var(--line);
-  background: var(--light);
-  color: var(--dark);
+  border-color: rgba(0, 119, 182, 0.2);
+  background: var(--gradient);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -8px rgba(0, 119, 182, 0.5);
+}
+.drawer-top .icon-btn:focus-visible {
+  outline: 3px solid rgba(0, 180, 216, 0.32);
+  outline-offset: 3px;
 }
 
 .drawer nav > ul { margin: 0; padding: 0; list-style: none; }
@@ -418,6 +437,14 @@ body.drawer-open { overflow: hidden; }
 }
 .drawer nav a:hover,
 .drawer nav button:hover { color: var(--secondary); }
+.drawer nav a[aria-current="page"],
+.drawer nav button[aria-current="location"] {
+  color: #006B91;
+  background: #E7F7FC;
+  box-shadow: inset 3px 0 #00B4D8;
+  padding-left: 12px;
+  font-weight: 700;
+}
 .drawer nav button { cursor: pointer; }
 .drawer .sub {
   display: none;
@@ -434,6 +461,12 @@ body.drawer-open { overflow: hidden; }
 .drawer .sub a:hover {
   background: rgba(0, 180, 216, 0.1);
   color: var(--secondary);
+}
+.drawer .sub a[aria-current="page"] {
+  background: #DDF3FA;
+  box-shadow: inset 3px 0 #00B4D8;
+  color: #006B91;
+  font-weight: 700;
 }
 .drawer li.is-open .sub { display: block; }
 .drawer li.is-open .caret { transform: rotate(180deg); color: var(--primary); }

@@ -89,8 +89,7 @@
           "https://www.instagram.com/ukindu_tours/",
           "https://www.tiktok.com/@ukindutour"
         ],
-        "areaServed": ["TZ"],
-        "priceRange": "$$"
+        "areaServed": ["TZ"]
       }
     </script>
 
@@ -281,7 +280,7 @@
       </div>
       <nav aria-label="Mobile navigation">
         <ul>
-          <li><a href="/index">Home</a></li>
+                <li><a href="/index" aria-current="page" class="is-current-page">Home</a></li>
           <li>
             <button class="sub-toggle" type="button" aria-expanded="false">
               Tours
@@ -354,22 +353,14 @@
         aria-label="Zanzibar Luxury Experiences"
       >
         <div class="lux-hero__media" data-parallax="0.2">
-          <video
-            class="lux-hero__video"
-            id="heroBgVideo"
-            autoplay
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            poster="assets/images/banner/zanzibar_red_monkey.jpg"
-            aria-label="Aerial and coastal views of Zanzibar"
-          >
-            <source
-              src="assets/images/banner/hero-zanzibar.mp4"
-              type="video/mp4"
-            />
-          </video>
+          <img
+            class="lux-hero-slide is-active"
+            src="assets/images/banner/zanzibar_red_monkey.jpg"
+            alt=""
+            aria-hidden="true"
+            fetchpriority="high"
+          />
+          <img class="lux-hero-slide" alt="" aria-hidden="true" />
         </div>
         <div class="lux-hero__overlay" aria-hidden="true"></div>
 
@@ -521,7 +512,6 @@
                         </div>
                         <strong>Mnemba Atoll Snorkeling &amp; Dolphins</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$65</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -551,7 +541,6 @@
                         </div>
                         <strong>Stone Town Private Heritage Walk</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$45</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -581,7 +570,6 @@
                         </div>
                         <strong>Traditional Sunset Dhow Cruise</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$55</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -612,7 +600,6 @@
                         </div>
                         <strong>Safari Blue Ocean Adventure</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$95</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -642,7 +629,6 @@
                         </div>
                         <strong>Prison Island &amp; Nakupenda Sandbank</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$85</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -672,7 +658,6 @@
                         </div>
                         <strong>Jozani Forest, Kuza Cave &amp; The Rock</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$90</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -703,7 +688,6 @@
                         </div>
                         <strong>Serengeti Fly-In Safari from Zanzibar</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$890</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -733,7 +717,6 @@
                         </div>
                         <strong>Ngorongoro Crater Safari</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$790</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -763,7 +746,6 @@
                         </div>
                         <strong>Mikumi Day Trip Safari from Zanzibar</strong>
                         <div class="spotlight-foot">
-                          <span>From <b>$460</b> / person</span>
                           <span class="spotlight-arrow"
                             ><i class="fa-solid fa-arrow-right"></i
                           ></span>
@@ -1111,7 +1093,15 @@
             </div>
           </div>
 
-          <div class="tours-grid" id="toursGrid">
+          <div class="tours-carousel-controls" aria-label="Tour carousel controls">
+            <button class="tour-slider-btn" id="toursPrev" type="button" aria-label="Previous tours">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+            <button class="tour-slider-btn" id="toursNext" type="button" aria-label="Next tours">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="tours-grid" id="toursGrid" role="region" aria-label="Popular Zanzibar tours and safaris" tabindex="0">
             <!-- Tour 1 -->
             <article
               class="lux-tour-card"
@@ -1156,14 +1146,10 @@
                   &amp; seafood.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$95 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/safari-blue-trip"
-                    >Book Now</a
+                    >View Safari Itinerary</a
                   >
                 </div>
               </div>
@@ -1212,14 +1198,10 @@
                   reefs with fresh tropical fruits.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$65 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/mnemba-island-snorkeling-tour"
-                    >Book Now</a
+                    >View Tour Itinerary</a
                   >
                 </div>
               </div>
@@ -1271,14 +1253,10 @@
                   with a beach BBQ.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$85 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/prison-island-nakupenda-sandbank-tour"
-                    >Book Now</a
+                    >View Tour Itinerary</a
                   >
                 </div>
               </div>
@@ -1327,14 +1305,10 @@
                   local historian.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$45 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/stone-town-tour"
-                    >Book Now</a
+                    >View Tour Itinerary</a
                   >
                 </div>
               </div>
@@ -1384,14 +1358,10 @@
                   at The Rock.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$90 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/jozani-kuza-blue-lagoon-the-rock-restaurant"
-                    >Book Now</a
+                    >View Tour Itinerary</a
                   >
                 </div>
               </div>
@@ -1441,14 +1411,10 @@
                   and refreshing drinks.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$55 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/traditional-sunset-dhow-cruise"
-                    >Book Now</a
+                    >View Tour Itinerary</a
                   >
                 </div>
               </div>
@@ -1498,14 +1464,10 @@
                   accommodation.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$890 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/serengeti-safari-from-zanzibar"
-                    >Book Now</a
+                    >View Safari Itinerary</a
                   >
                 </div>
               </div>
@@ -1555,14 +1517,10 @@
                   Stone Town in one seamless day.
                 </p>
                 <div class="lux-tour-card__footer">
-                  <div class="tour-price">
-                    <small>Starting from</small>
-                    <strong>$80 <span>/ person</span></strong>
-                  </div>
                   <a
                     class="lux-btn lux-btn--primary lux-btn--sm"
                     href="/spice-farm-prison-island-stone-town-tour"
-                    >Book Now</a
+                    >View Tour Itinerary</a
                   >
                 </div>
               </div>

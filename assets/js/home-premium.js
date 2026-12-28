@@ -27,6 +27,52 @@
   var parallaxEl = document.querySelector("[data-parallax]");
   var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* ---------- Homepage hero image rotation ---------- */
+  var heroImageLayers = document.querySelectorAll(".lux-hero__media .lux-hero-slide");
+  if (heroImageLayers.length > 1) {
+    var heroImageSources = [
+      "assets/images/banner/zanzibar_red_monkey.jpg",
+      "assets/images/banner/tanzania_safari_from_zanzibar.jpg",
+      "assets/images/banner/zanzibar_halfday_tours.jpg",
+      "assets/images/banner/home_hero_1920.jpg",
+      "assets/images/package/zanzibar_sunset_dhow_04.jpg",
+      "assets/images/package/nakupenda_sandbank_01.jpg"
+    ];
+    var activeHeroLayer = heroImageLayers[0];
+    var heroImageIndex = 0;
+
+    function advanceHeroImage() {
+      if (document.hidden) return;
+      var nextIndex = (heroImageIndex + 1) % heroImageSources.length;
+      var incomingLayer = activeHeroLayer === heroImageLayers[0] ? heroImageLayers[1] : heroImageLayers[0];
+      var outgoingLayer = activeHeroLayer;
+      var revealed = false;
+
+      function revealImage() {
+        if (revealed || !incomingLayer.naturalWidth) return;
+        revealed = true;
+        incomingLayer.onload = null;
+        incomingLayer.onerror = null;
+        incomingLayer.classList.add("is-active");
+        outgoingLayer.classList.remove("is-active");
+        activeHeroLayer = incomingLayer;
+        heroImageIndex = nextIndex;
+      }
+
+      incomingLayer.onload = revealImage;
+      incomingLayer.onerror = function () {
+        incomingLayer.onload = null;
+        incomingLayer.onerror = null;
+      };
+      incomingLayer.src = heroImageSources[nextIndex];
+      if (incomingLayer.complete) revealImage();
+    }
+
+    var firstHeroPreload = new Image();
+    firstHeroPreload.src = heroImageSources[1];
+    window.setInterval(advanceHeroImage, 5500);
+  }
+
   function onScroll() {
     var y = window.scrollY || window.pageYOffset;
     if (header) header.classList.toggle("is-scrolled", y > 40);
@@ -134,6 +180,7 @@
   /* ---------- 5. Popular Tours Category Filter ---------- */
   var filterBtns = document.querySelectorAll(".filter-pill[data-filter]");
   var tourCards = document.querySelectorAll(".lux-tour-card[data-category]");
+  var toursTrack = document.getElementById("toursGrid");
 
   filterBtns.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -146,8 +193,94 @@
         var show = filter === "all" || cat === filter;
         card.classList.toggle("is-hidden", !show);
       });
+      if (toursTrack) toursTrack.scrollLeft = 0;
     });
   });
+
+  if (toursTrack) {
+    var toursAutoTimer = null;
+    var toursPrevBtn = document.getElementById("toursPrev");
+    var toursNextBtn = document.getElementById("toursNext");
+    var toursInView = false;
+
+    function stopToursAutoSlide() {
+      if (toursAutoTimer) {
+        window.clearInterval(toursAutoTimer);
+        toursAutoTimer = null;
+      }
+    }
+
+    function moveToursTrack(direction) {
+      if (document.hidden) return;
+      var visibleCards = Array.prototype.filter.call(tourCards, function (card) {
+        return !card.classList.contains("is-hidden");
+      });
+      if (visibleCards.length < 2) return;
+
+      var firstCard = visibleCards[0];
+      var styles = window.getComputedStyle(toursTrack);
+      var gap = parseFloat(styles.columnGap || styles.gap) || 0;
+      var step = firstCard.getBoundingClientRect().width + gap;
+      var maxScroll = Math.max(0, toursTrack.scrollWidth - toursTrack.clientWidth);
+      var atEnd = toursTrack.scrollLeft >= maxScroll - 4;
+      var atStart = toursTrack.scrollLeft <= 4;
+      var nextLeft = direction > 0
+        ? (atEnd ? 0 : Math.min(maxScroll, toursTrack.scrollLeft + step))
+        : (atStart ? maxScroll : Math.max(0, toursTrack.scrollLeft - step));
+      toursTrack.scrollTo({ left: nextLeft, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    }
+
+    function advanceToursTrack() {
+      moveToursTrack(1);
+    }
+
+    function startToursAutoSlide() {
+      stopToursAutoSlide();
+      if (!prefersReducedMotion && toursInView && !document.hidden) {
+        toursAutoTimer = window.setInterval(advanceToursTrack, 4000);
+      }
+    }
+
+    function manualToursMove(direction) {
+      stopToursAutoSlide();
+      moveToursTrack(direction);
+      if (!prefersReducedMotion) window.setTimeout(startToursAutoSlide, 7000);
+    }
+
+    if (toursPrevBtn) toursPrevBtn.addEventListener("click", function () { manualToursMove(-1); });
+    if (toursNextBtn) toursNextBtn.addEventListener("click", function () { manualToursMove(1); });
+
+    toursTrack.addEventListener("focusin", stopToursAutoSlide);
+    toursTrack.addEventListener("focusout", function () {
+      window.setTimeout(function () {
+        if (!toursTrack.contains(document.activeElement)) startToursAutoSlide();
+      }, 0);
+    });
+    toursTrack.addEventListener("pointerdown", function () {
+      stopToursAutoSlide();
+      window.setTimeout(startToursAutoSlide, 7000);
+    });
+
+    if ("IntersectionObserver" in window) {
+      var toursSection = document.getElementById("popular-tours") || toursTrack;
+      var toursVisibilityObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          toursInView = entry.isIntersecting;
+          if (toursInView) startToursAutoSlide();
+          else stopToursAutoSlide();
+        });
+      }, { threshold: 0.2 });
+      toursVisibilityObserver.observe(toursSection);
+    } else {
+      toursInView = true;
+      startToursAutoSlide();
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopToursAutoSlide();
+      else startToursAutoSlide();
+    });
+  }
 
   /* ---------- 6. Testimonials Auto-Sliding & Swipe Slider ---------- */
   var track = document.getElementById("testimonialsTrack");

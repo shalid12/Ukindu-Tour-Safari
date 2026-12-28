@@ -230,6 +230,12 @@
 .about-service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 34px; }
 .about-service-card {
   position: relative;
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 15px;
   min-height: 250px;
   padding: 28px;
   background: #F8FCFF;
@@ -248,15 +254,15 @@
   place-items: center;
   width: 50px;
   height: 50px;
-  margin-bottom: 20px;
+  margin-bottom: 0;
   border-radius: 16px;
   color: #FFFFFF;
   background: linear-gradient(135deg, #00B4D8, #0077B6);
   font-size: 20px;
 }
-.about-service-card h3 { margin: 0 0 10px; color: #0B1F33; font: 700 1.3rem/1.25 "Outfit", sans-serif; }
-.about-service-card p { min-height: 55px; margin: 0 0 18px; color: #55697E; font-size: 14.5px; line-height: 1.65; }
-.about-service-card a { display: inline-flex; gap: 9px; color: #0077B6 !important; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.about-service-card h3 { margin: 0; color: #0B1F33; font: 700 1.3rem/1.25 "Outfit", sans-serif; }
+.about-service-card p { grid-column: 1 / -1; min-height: 55px; margin: 0 0 3px; color: #55697E; font-size: 14.5px; line-height: 1.65; }
+.about-service-card a { grid-column: 1 / -1; display: inline-flex; gap: 9px; color: #0077B6 !important; font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 
 .about-reasons { background: #0B1F33; }
 .about-reasons .about-section-heading h2 { color: #FFFFFF; }

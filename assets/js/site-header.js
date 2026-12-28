@@ -7,6 +7,38 @@
   var drawer = document.getElementById("drawer");
   var openButtons = document.querySelectorAll("[data-drawer-open]");
 
+  function normalizedPath(path) {
+    var normalized = decodeURIComponent(path || "/").toLowerCase().replace(/\/+$/, "").replace(/\.html$/, "");
+    return !normalized || normalized === "/index" ? "/" : normalized;
+  }
+
+  var currentPath = normalizedPath(window.location.pathname);
+  document.querySelectorAll(".main-nav a, .drawer a").forEach(function (link) {
+    var target;
+    try {
+      target = new URL(link.href, window.location.href);
+    } catch (error) {
+      return;
+    }
+    if (target.origin !== window.location.origin || normalizedPath(target.pathname) !== currentPath) return;
+
+    link.setAttribute("aria-current", "page");
+    link.classList.add("is-current-page");
+    var parentItem = link.closest("li");
+    if (parentItem && parentItem.querySelector(":scope > .sub, :scope > .dropdown")) {
+      parentItem.classList.add("has-current");
+      var toggle = parentItem.querySelector(":scope > .sub-toggle, :scope > .nav-toggle");
+      if (toggle) {
+        toggle.setAttribute("aria-current", "location");
+        toggle.classList.add("has-current-page");
+      }
+      if (link.closest(".drawer")) {
+        parentItem.classList.add("is-open");
+        if (toggle) toggle.setAttribute("aria-expanded", "true");
+      }
+    }
+  });
+
   /* Inject Back-To-Top button if not already present */
   var backToTop = document.getElementById("backToTop");
   if (!backToTop) {

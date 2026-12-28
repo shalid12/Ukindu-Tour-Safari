@@ -223,19 +223,36 @@ button {
 }
 
 .lux-hero__media img {
-  animation: heroKenBurns 24s ease-in-out infinite alternate;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1);
+  animation: none;
+  transition: opacity 900ms ease-in-out;
+}
+
+.lux-hero__media img.is-active {
+  opacity: 1;
+  animation: heroKenBurns 7s ease-out forwards;
 }
 
 @keyframes heroKenBurns {
   0% { transform: scale(1); }
-  100% { transform: scale(1.08); }
+  100% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lux-hero__media img.is-active { animation: none; }
+  .lux-hero__media img { transition: none; }
 }
 
 .lux-hero__overlay {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: none;
+  background:
+    linear-gradient(90deg, rgba(5, 18, 30, 0.54) 0%, rgba(5, 18, 30, 0.28) 58%, rgba(5, 18, 30, 0.08) 100%),
+    linear-gradient(0deg, rgba(5, 18, 30, 0.58) 0%, rgba(5, 18, 30, 0.12) 62%, rgba(5, 18, 30, 0.2) 100%);
   pointer-events: none;
 }
 
@@ -337,6 +354,14 @@ button {
   justify-content: flex-start;
   flex-wrap: wrap;
   gap: 10px 24px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background: rgba(5, 18, 30, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .trust-pill {
@@ -639,22 +664,20 @@ button {
 }
 
 @media (max-width: 1024px) {
+  .lux-hero {
+    min-height: max(620px, 78svh);
+    justify-content: center;
+    padding: 188px 0 112px;
+  }
   .lux-hero__grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
-  .lux-hero__aside {
-    justify-content: flex-start;
-  }
-  .hero-slider-wrap {
-    max-width: 420px;
-  }
+  .lux-hero__aside { display: none; }
 }
 
 @media (max-width: 767px) {
-  .lux-hero {
-    padding: 118px 0 36px;
-  }
+  .lux-hero__inner { gap: 30px; }
   .lux-hero__dock {
     display: none;
   }
@@ -1019,14 +1042,61 @@ button {
 }
 
 .tours-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
   gap: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 4px 28px;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+}
+
+.tours-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.tours-carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: -10px 4px 12px;
+}
+
+.tour-slider-btn {
+  display: inline-flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 119, 182, 0.16);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--secondary);
+  box-shadow: 0 8px 20px -12px rgba(11, 31, 51, 0.35);
+  cursor: pointer;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.tour-slider-btn:hover,
+.tour-slider-btn:focus-visible {
+  background: var(--gradient);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.tour-slider-btn:focus-visible {
+  outline: 3px solid rgba(0, 180, 216, 0.35);
+  outline-offset: 3px;
 }
 
 .lux-tour-card {
+  flex: 0 0 calc((100% - 72px) / 4);
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  scroll-snap-align: start;
   border-radius: var(--radius-card);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.82);
@@ -1204,6 +1274,11 @@ button {
 }
 
 .why-card {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 16px;
   padding: 34px 26px;
   border-radius: var(--radius-card);
   background: var(--light);
@@ -1222,7 +1297,7 @@ button {
   width: 62px;
   height: 62px;
   place-items: center;
-  margin-bottom: 22px;
+  margin-bottom: 0;
   border-radius: 20px;
   background: var(--gradient);
   color: var(--white);
@@ -1236,13 +1311,14 @@ button {
 }
 
 .why-card h3 {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 20px;
   font-weight: 700;
   color: var(--dark);
 }
 
 .why-card p {
+  grid-column: 1 / -1;
   margin: 0;
   font-size: 14.5px;
   color: var(--text-muted);
@@ -2277,10 +2353,10 @@ body.modal-scroll-lock {
 /* ===================== RESPONSIVE BREAKPOINTS (320px - 1440px+) ===================== */
 @media (max-width: 1200px) {
   .category-grid,
-  .tours-grid,
   .why-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .lux-tour-card { flex-basis: calc((100% - 24px) / 2); }
   .testimonial-card {
     flex: 0 0 calc((100% - 24px) / 2);
   }
@@ -2300,12 +2376,16 @@ body.modal-scroll-lock {
 
 @media (max-width: 767px) {
   .container { width: min(100% - 32px, 1240px); }
-  .lux-hero { padding: 112px 0 96px; }
+  .lux-hero {
+    min-height: max(580px, 76svh);
+    justify-content: center;
+    padding: 200px 0 64px;
+  }
   .category-grid,
-  .tours-grid,
   .why-grid {
     grid-template-columns: 1fr;
   }
+  .lux-tour-card { flex-basis: 86%; }
   .category-card { min-height: 310px; }
   .dest-masonry {
     grid-template-columns: 1fr;

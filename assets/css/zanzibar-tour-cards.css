@@ -259,9 +259,6 @@
   box-shadow: 0 10px 24px -8px rgba(0, 180, 216, 0.5);
   transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
-.zanzibar-tour-card-foot:not(:has(.zanzibar-tour-price)) .zanzibar-tour-link {
-  width: 100%;
-}
 .zanzibar-tour-link:hover {
   background: linear-gradient(135deg, #009ec0, #005f94);
   color: #FFFFFF !important;
@@ -275,17 +272,6 @@
   .zanzibar-tour-heading > p { margin-top: 10px; }
   .zanzibar-tour-listing .rts-popular-package-area .section-inner { padding-top: 40px; }
 }
-@media (min-width: 1001px) and (max-width: 1199px) {
-  .zanzibar-tour-listing .rts-popular-package-area .row > [class*="col-"] { flex: 0 0 33.333333%; max-width: 33.333333%; }
-}
-@media (min-width: 521px) and (max-width: 767px) {
-  .zanzibar-tour-listing .rts-popular-package-area .row > [class*="col-"] { flex: 0 0 50%; max-width: 50%; }
-}
-@media (min-width: 1200px) {
-  .zanzibar-tour-listing .rts-popular-package-area .row > [class*="col-"] { flex: 0 0 33.333333%; max-width: 33.333333%; }
-}
-
-
 /* ===================== LUXURY SPLIT TOUR CONCIERGE CTA ===================== */
 .tour-cta-section {
   background: #F8FCFF;

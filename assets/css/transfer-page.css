@@ -166,6 +166,11 @@
   border: 1px solid rgba(11, 31, 51, 0.08);
 }
 
+.airport-table-responsive {
+  width: min(100%, 680px);
+  margin-inline: auto;
+}
+
 .transfer-page .pricing-table {
   width: 100%;
   border-collapse: collapse;
@@ -173,6 +178,7 @@
 }
 
 .transfer-page .airport-table {
+  width: 100%;
   min-width: 0;
   table-layout: fixed;
 }
@@ -247,6 +253,11 @@
 }
 
 .transfer-service-grid article {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 16px;
   padding: 28px 24px;
   border-radius: 24px;
   background: #F8FCFF;
@@ -268,7 +279,7 @@
   background: linear-gradient(135deg, #00B4D8, #0077B6);
   color: #FFFFFF;
   font-size: 21px;
-  margin-bottom: 18px;
+  margin-bottom: 0;
   box-shadow: 0 12px 24px -8px rgba(0, 180, 216, 0.5);
 }
 
@@ -279,6 +290,8 @@
   font: 700 19px/1.25 "Outfit", sans-serif;
 }
 
+.transfer-service-grid h3 { margin: 0; }
+
 .transfer-service-grid p,
 .transfer-step-grid p {
   margin: 0;
@@ -286,6 +299,8 @@
   font-size: 14.5px;
   line-height: 1.65;
 }
+
+.transfer-service-grid p { grid-column: 1 / -1; }
 
 /* 5. What's Included (Dark Oceanic Band) */
 .transfer-included {
@@ -348,6 +363,11 @@
 }
 
 .transfer-step-grid article {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 14px;
+  row-gap: 14px;
   padding: 30px 26px;
   border-radius: 24px;
   background: #FFFFFF;
@@ -360,13 +380,16 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   border-radius: 14px;
   background: linear-gradient(135deg, #00B4D8, #0077B6);
   color: #FFFFFF;
   font-size: 14px;
   font-weight: 800;
 }
+
+.transfer-step-grid h3 { margin: 0; }
+.transfer-step-grid p { grid-column: 1 / -1; }
 
 /* 7. What We Need */
 .transfer-details {
