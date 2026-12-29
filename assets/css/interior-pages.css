@@ -5,7 +5,7 @@
   font-family: "Outfit", system-ui, sans-serif;
 }
 .inner-main { min-height: 55vh; }
-.inner-section { padding: clamp(56px, 7vw, 96px) 0; }
+.inner-section { padding: clamp(40px, 5vw, 64px) 0; }
 .inner-section--dark {
   background: linear-gradient(135deg, #0B1F33 0%, #102B46 100%);
   color: #F8FCFF;

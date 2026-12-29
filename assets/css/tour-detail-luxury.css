@@ -346,7 +346,7 @@ body.uk-home.tour-detail-page {
 
 /* ===================== 4. MAIN TWO-COLUMN LAYOUT ===================== */
 .td-main-section {
-  padding: 36px 0 64px;
+  padding: 28px 0 48px;
 }
 
 .td-layout {
@@ -774,7 +774,7 @@ body.td-booking-modal-open { overflow: hidden; }
 
 /* ===================== 6. OTHER TOURS SECTION (4 CARDS) ===================== */
 .td-other-tours {
-  padding: clamp(58px, 7vw, 92px) 0;
+  padding: clamp(42px, 5vw, 64px) 0;
   background: #FFFFFF;
   border-top: 1px solid rgba(11, 31, 51, 0.06);
 }

@@ -6,18 +6,6 @@
 (function () {
   "use strict";
 
-  function loadGTranslate() {
-    if (document.querySelector('script[src*="cdn.gtranslate.net/widgets/latest/float.js"]')) return;
-    var script = document.createElement("script");
-    script.src = "https://cdn.gtranslate.net/widgets/latest/float.js";
-    script.defer = true;
-    document.body.appendChild(script);
-  }
-
-  window.addEventListener("load", function () {
-    window.setTimeout(loadGTranslate, 5000);
-  }, { once: true });
-
   var pageLoaderScript = document.createElement("script");
   pageLoaderScript.src = "assets/js/page-loader.js";
   pageLoaderScript.async = true;

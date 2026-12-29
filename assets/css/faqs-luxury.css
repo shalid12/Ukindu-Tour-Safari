@@ -163,7 +163,7 @@ body.uk-home.faq-luxury {
 
 /* ===================== 2. TOPIC CATEGORY CARDS STRIP ===================== */
 .faq-help-strip {
-  padding: clamp(48px, 6vw, 72px) 0;
+  padding: clamp(40px, 5vw, 64px) 0;
   background: #FFFFFF;
   border-bottom: 1px solid rgba(11, 31, 51, 0.08);
 }
@@ -249,7 +249,7 @@ body.uk-home.faq-luxury {
 
 /* ===================== 3. FAQ ACCORDION SECTIONS ===================== */
 .faq-content-section {
-  padding: clamp(56px, 7vw, 88px) 0;
+  padding: clamp(40px, 5vw, 64px) 0;
   background: #F8FCFF;
 }
 
